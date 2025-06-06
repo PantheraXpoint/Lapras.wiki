@@ -6,7 +6,7 @@ Lapras is a middleware for smart distributed IoT systems developed by [CDSN Lab]
 * Middleware Architecture
 * Getting Started / Device Setup
 * Application Developer Guide
-* Sensor Connection Guide
+* Sensor Extension Guide
 * CDSN Testbed Documentation
 
 *If we have add some general image on IoT scenario*
