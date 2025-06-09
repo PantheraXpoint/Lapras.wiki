@@ -6,11 +6,11 @@ It can be run as a Plug-n-Play middleware with simple modification to fit differ
 ## Table of Contents
 
 * [Lapras Philosophy](#lapras-philosphy)
-* Middleware Architecture
-* Getting Started / Device Setup
-* Application Developer Guide
-* Sensor Extension Guide
-* CDSN Testbed Documentation
+* [Middleware Architecture](https://github.com/PantheraXpoint/lapras-py/wiki/Middleware-Architecture)
+* [Getting Started / Device Setup](https://github.com/PantheraXpoint/lapras-py/wiki/Getting-Started---Device-Setup)
+* [Application Developer Guide](https://github.com/PantheraXpoint/lapras-py/wiki/Application-Developer-Guide)
+* [Sensor Extension Guide](https://github.com/PantheraXpoint/lapras-py/wiki/Sensor-Extension-Guide)
+* [CDSN Testbed Documentation](https://github.com/PantheraXpoint/lapras-py/wiki/CDSN-Testbed-Documentation)
 * [Citation](#citation)
 
 *If we have add some general image on IoT scenario*
