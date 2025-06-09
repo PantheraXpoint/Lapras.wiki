@@ -5,8 +5,10 @@
 Lapras is composed of 4 main components:
 
 ## Sensor & Actuator Agents
+Base class for physical sensors and actuators that run as separate processes
 
 ## Virtual Agents
+Base class for devices that manage multiple SensorAgents and control actuators
 
 ## MQTT
 
