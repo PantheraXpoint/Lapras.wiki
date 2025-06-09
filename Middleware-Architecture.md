@@ -16,3 +16,5 @@ Base class for devices that manage multiple SensorAgents and control actuators
 
 # Extending Lapras
 Insert Link to other chapters in application and sensor manual
+* [Application Developer Guide](https://github.com/PantheraXpoint/lapras-py/wiki/Application-Developer-Guide)
+* [Sensor Extension Guide](https://github.com/PantheraXpoint/lapras-py/wiki/Sensor-Extension-Guide)
