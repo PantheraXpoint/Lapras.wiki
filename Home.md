@@ -17,6 +17,3 @@ It can be run as a Plug-n-Play middleware with simple modification to fit differ
 
 ## Lapras Philosphy
 Write something about Design goals, energy effiency etc.
-
-## Citation
-If you find the repo useful, please cite the following works which have encompassed the development of this repo.
