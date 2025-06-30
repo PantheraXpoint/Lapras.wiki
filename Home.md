@@ -13,7 +13,7 @@ It can be run as a Plug-n-Play middleware with simple modification to fit differ
 * [CDSN Testbed Documentation](https://github.com/PantheraXpoint/lapras-py/wiki/CDSN-Testbed-Documentation)
 * [Citation](#citation)
 
-*If we have add some general image on IoT scenario*
+![Lapras Overview](https://github.com/PantheraXpoint/lapras-py/blob/main/figures/overview.png)
 
 ## Lapras Philosphy
 Write something about Design goals, energy effiency etc.
