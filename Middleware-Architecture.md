@@ -54,6 +54,8 @@ LAPRAS (Lightweight Agent Platform for Real-time Autonomous Systems) is a distri
 
 ## Communication Flow
 
+![Control Flow Overview](https://github.com/PantheraXpoint/lapras-py/blob/main/figures/control_flow.png)
+
 ### 1. Sensor Data Flow (Asynchronous)
 ```
 Sensor Agent → MQTT Broadcast → Virtual Agent → State Processing → Context Manager
