@@ -7,6 +7,8 @@ This guide explains how to create new agents in the LAPRAS (Lightweight Agent Pl
 1. **Sensor Agents** - Individual hardware sensors that read data and broadcast to virtual agents
 2. **Virtual Agents** - Application-level agents that manage multiple sensors and execute actions
 
+![Application Developer Overview Figure](https://github.com/PantheraXpoint/lapras-py/blob/main/figures/app_dev.png)
+
 ## Application Definition
 
 ### Agent Types
