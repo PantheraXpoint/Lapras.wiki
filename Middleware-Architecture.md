@@ -162,7 +162,24 @@ agent = LightHueAgent(
 )
 ```
 
+### Message Structure
+
+All MQTT messages use standardized data structures:
+
+- **SensorData**: Sensor readings with metadata
+- **VirtualAgentState**: Combined state of virtual agent and all sensors
+- **ActionCommand**: Commands from ContextRuleManager to VirtualAgent
+- **ActionResult**: Results of action execution
+
 ## Getting Started
+
+For a basic, but complete system, you need to run **3 processes**:
+
+1. **ContextRuleManager** - Central rule engine
+2. **ApplicationAgent** (VirtualAgent) - e.g. Air conditioner control
+3. **SensorAgent** (SensorAgent) - e.g. Infrared Distance sensor
+
+Each process communicates via MQTT on specific topics.
 
 ### 1. Start Context Manager
 ```bash
