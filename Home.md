@@ -22,3 +22,13 @@ Write something about Design goals, energy effiency etc.
 2. **Scalability**: Each sensor runs as an independent process
 3. **Flexibility**: VirtualAgents can have different sensor combinations and control logic
 4. **Separation of Concerns**: Sensor data collection is separate from control logic
+
+## Extending Lapras
+
+This architecture easily supports:
+
+- Multiple sensor types per VirtualAgent
+- Multiple VirtualAgents in the system
+- Sensor sharing between VirtualAgents (different topics)
+- Complex control logic in VirtualAgents
+- Easy testing and mocking of sensors
