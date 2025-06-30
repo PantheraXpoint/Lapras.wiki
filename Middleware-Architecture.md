@@ -4,6 +4,8 @@
 
 LAPRAS (Lightweight Agent Platform for Real-time Autonomous Systems) is a distributed IoT middleware that enables intelligent automation through sensor-driven rules and actions.
 
+![Architecture Overview](https://github.com/PantheraXpoint/lapras-py/blob/main/figures/architecture.png)
+
 ## System Architecture
 
 ```
