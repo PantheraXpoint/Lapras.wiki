@@ -398,4 +398,15 @@ class TemperatureSensorAgent(MonnitSensorAgent):
         logger.info(f"[{self.agent_id}] TemperatureSensorAgent initialized with thresholds: cold<{cold_threshold}°C<normal<{hot_threshold}°C<hot")
 ```
 
-This guide provides the foundation for creating new agents in the LAPRAS system. Follow the patterns established in the existing codebase and refer to the example implementations for specific details. 
+This guide provides the foundation for creating new agents in the LAPRAS system. Follow the patterns established in the existing codebase and refer to the example implementations for specific details.
+
+# Dashboard Development
+
+📱 **For Dashboard/Frontend Developers**: See **[Dashboard Interface Documentation](Dashboard_Interface_Documentation.md)** for complete MQTT interface, message formats, and code examples for building dashboard applications.
+
+The dashboard interface provides:
+- Real-time device state monitoring via MQTT
+- Manual device control commands  
+- Standardized Event message structure
+- Python and JavaScript client examples
+- WebSocket support for web dashboards
