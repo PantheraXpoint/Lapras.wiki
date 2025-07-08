@@ -402,7 +402,7 @@ This guide provides the foundation for creating new agents in the LAPRAS system.
 
 # Dashboard Development
 
-📱 **For Dashboard/Frontend Developers**: See **[Dashboard Interface Documentation](https://github.com/PantheraXpoint/lapras-py/blob/main/dashboard_interface/Dashboard_Interface_Documentation.md)** for complete MQTT interface, message formats, and code examples for building dashboard applications.
+📱 **For Dashboard/Frontend Developers**: See **[Dashboard Interface Documentation](https://github.com/PantheraXpoint/Lapras/blob/main/dashboard_interface/Dashboard_Interface_Documentation.md)** for complete MQTT interface, message formats, and code examples for building dashboard applications.
 
 The dashboard interface provides:
 - Real-time device state monitoring via MQTT
