@@ -6,16 +6,13 @@
 include number and rough location (wall/ middle of ceiling/ corner/ ...)
 
 ## Running Services
+* Smart Light
+* Smart Air Conditioning
+* Energy Efficient Appliances
 
 ## Additional Notes
 e.g. Some Notes about LightSwitch
 
 # Lounge Room
 
-*Overview Figure*
-
-## Types of Sensors
-
-## Running Services
-
-## Additional Notes 
+TBA later, once running again
