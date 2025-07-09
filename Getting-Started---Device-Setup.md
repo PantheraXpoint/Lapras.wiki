@@ -208,80 +208,233 @@ python start_door_sensor.py
 
 **System Behavior**: Air conditioning activates when occupancy is detected (via infrared proximity sensor) AND temperature exceeds the configured threshold. Lighting activates when occupancy is detected AND ambient light levels are insufficient, ensuring energy-efficient operation through intelligent sensor coordination.
 
-### Example 2: Multi-Sensor Comprehensive Automation
+### Example 2: Dynamic Rule Management and Runtime Reconfiguration
 
-This configuration deploys all available sensor types for maximum detection coverage and automation reliability.
+This configuration demonstrates LAPRAS's ability to change automation behavior at runtime without stopping or interrupting ongoing processes. The system continues monitoring sensor data while automation rules are dynamically added, removed, or switched, allowing live behavioral changes for different operational modes.
 
-#### Step 1: Initialize Rule Manager with Complete Rule Set
+#### Step 1: Initialize Context Rule Manager with Demo Rules
 ```bash
-python start_context_rule_manager.py --mqtt-broker 192.168.1.100 --rules-dir rules/
+python start_context_rule_manager.py --mqtt-broker 192.168.1.100 --rules rules/demo_rules/all-normal.ttl
 ```
-Initializes the Context Rule Manager with all available automation rules loaded from the rules directory.
+Initializes the Context Rule Manager with a single demo rule for the entire clubhouse space in normal operating mode. The demo rules are specifically designed for clear demonstration purposes without overlapping conditions.
 
-#### Step 2: Deploy Virtual Agents with Full Sensor Integration
+#### Step 2: Deploy ClubHouse Virtual Agent
 ```bash
-# Climate control with comprehensive sensor input
-python start_aircon_agent.py --agent-id main_ac --mqtt-broker 192.168.1.100 --preset all-sensors
-
-# Lighting control with comprehensive sensor input
-python start_hue_light_agent.py --agent-id main_lights --mqtt-broker 192.168.1.100 --preset all-sensors
+# Multi-zone clubhouse controller with all sensor integration
+python start_clubhouse_agent.py --agent-id clubhouse_controller --mqtt-broker 192.168.1.100 --preset all
 ```
-Configures virtual agents to process input from all sensor categories: proximity, motion, activity, and environmental sensors.
+Deploys the ClubHouse agent configured for managing the entire venue space. This agent supports multiple operational modes and zone configurations that will be controlled through runtime rule changes.
 
-#### Step 3: Deploy Comprehensive Sensor Array
+**ClubHouse Zone Configuration**:
+- **all**: Controls the entire clubhouse area with all devices
+- **back**: Controls the rear half of the space
+- **front**: Controls the front half of the space
+
+**ClubHouse Operational Modes**:
+- **normal**: Regular operation with standard lighting and climate settings
+- **read**: Reading-optimized environment with focused lighting and comfortable temperature
+- **nap**: Rest-optimized environment with dimmed lighting and cooler temperature
+- **clean**: Maintenance mode with bright lighting and air conditioning disabled
+
+#### Step 3: Deploy Sensor Network (Continuous Operation)
 ```bash
-# Motion detection across zones
-python start_motion_sensor.py
-
-# Activity monitoring for occupancy analysis
-python start_activity_sensor.py
-
-# Environmental condition monitoring
-python start_temperature_sensor.py
-python start_light_sensor.py
-
-# Proximity detection for presence confirmation
+# Sensor agents run continuously regardless of rule changes
 python start_infrared_sensor.py
+python start_distance_sensor.py
+python start_motion_sensor.py
+python start_activity_sensor.py
+```
+**Critical Note**: These sensor processes remain running throughout all rule changes. The sensor network continues collecting and broadcasting data while automation rules are modified dynamically.
 
-# Access point monitoring
+#### Step 4: Initialize Runtime Rule Management Service
+```bash
+# Rule management service for dynamic reconfiguration
+python start_rule_agent.py
+```
+Starts the rule management service that enables runtime rule changes through API interactions. This service acts as a bridge between external applications and the Context Rule Manager.
+
+#### Step 5: Interactive Rule Management
+```bash
+# Interactive rule testing and management tool
+python test_rule_agent.py
+```
+Launches an interactive tool that simulates application-level interactions with the rule management system. This demonstrates the MQTT-based API that external applications can use to control automation behavior.
+
+**Available Runtime Operations**:
+- **Switch Presets**: Change to predefined rule sets (e.g., "back_read", "front_nap", "all_clean")
+- **Load Custom Rules**: Add specific rule files to the current configuration
+- **Clear Rules**: Remove all active rules temporarily
+- **List Rules**: View currently loaded automation rules
+
+#### Rule Overlap Prevention (Critical for Demo Testing)
+
+**Important**: Demo rules are designed to prevent conflicts, but users must understand zone and mode relationships:
+
+**Zone Overlap Rules**:
+- **"all" rules**: Use only ONE rule at a time (all-normal.ttl OR all-clean.ttl, never both)
+- **Zone-specific rules**: Do not mix "back" and "front" rules simultaneously (back-read.ttl OR front-nap.ttl, never both)
+- **Cross-zone conflicts**: Do not combine "all" rules with any "back" or "front" rules
+
+**Correct Combinations**:
+```bash
+# ✅ CORRECT: Single zone, single mode
+--rules rules/demo_rules/back-read.ttl
+
+# ✅ CORRECT: Different zones, different modes  
+--rules rules/demo_rules/back-read.ttl rules/demo_rules/front-nap.ttl
+
+# ✅ CORRECT: Entire space, single mode
+--rules rules/demo_rules/all-normal.ttl
+
+# ❌ INCORRECT: Same zone, different modes
+--rules rules/demo_rules/back-read.ttl rules/demo_rules/back-nap.ttl
+
+# ❌ INCORRECT: All space + specific zone
+--rules rules/demo_rules/all-clean.ttl rules/demo_rules/front-nap.ttl
+```
+
+#### Runtime Rule Change Example Workflow
+
+1. **Initial State**: System starts with all-normal.ttl
+2. **Dynamic Switch**: Use test_rule_agent.py to switch to "back_read" preset
+3. **Behavioral Change**: Back area switches to reading mode (focused lighting, optimal temperature)
+4. **Additional Change**: Switch to "front_nap" preset
+5. **Behavioral Change**: Front area switches to nap mode (dimmed lighting, cooler temperature)
+6. **Full Space Change**: Switch to "all_clean" preset
+7. **Behavioral Change**: Entire space switches to cleaning mode (bright lighting, AC disabled)
+
+**System Behavior**: Sensor agents continue normal operation while the Context Rule Manager dynamically loads new rules, immediately changing device automation behavior without service interruption. Virtual agents adapt their responses based on the new rule sets, demonstrating seamless runtime reconfiguration capabilities.
+
+### Example 3: Dynamic Sensor Configuration and Runtime Assignment
+
+This configuration demonstrates LAPRAS's ability to dynamically modify sensor assignments to virtual agents at runtime without stopping ongoing processes. Unlike rule changes, sensor configuration changes modify which sensor data each virtual agent receives and processes, allowing real-time adaptation of sensor input patterns.
+
+#### Step 1: Initialize Context Rule Manager with Standard Rules
+```bash
+python start_context_rule_manager.py --mqtt-broker 192.168.1.100 --rules rules/energy_efficient/aircon_ir_temperature.ttl rules/energy_efficient/hue_ir_light.ttl
+```
+Initializes the Context Rule Manager with standard automation rules for air conditioning and lighting control. These rules remain constant while sensor assignments change dynamically.
+
+#### Step 2: Deploy Virtual Agents with Initial Sensor Presets
+```bash
+# Air conditioning controller with motion sensors only (initial configuration)
+python start_aircon_agent.py --agent-id main_aircon --mqtt-broker 192.168.1.100 --preset motion-only
+
+# Lighting controller with infrared sensors only (initial configuration)
+python start_hue_light_agent.py --agent-id main_lighting --mqtt-broker 192.168.1.100 --preset infrared-only
+
+# Dashboard agent with all sensor types (comprehensive monitoring)
+python start_dashboard_agent.py --agent-id monitoring_dashboard --mqtt-broker 192.168.1.100 --preset all
+```
+Deploys virtual agents with deliberately limited initial sensor configurations. The air conditioning agent starts with only motion detection, while the lighting agent starts with only infrared proximity detection.
+
+#### Step 3: Deploy Comprehensive Sensor Network (Continuous Operation)
+```bash
+# Sensor agents run continuously regardless of configuration changes
+python start_infrared_sensor.py
+python start_motion_sensor.py
+python start_activity_sensor.py
+python start_temperature_sensor.py --hot_threshold 26.0 --cold_threshold 20.0
+python start_light_sensor.py
 python start_door_sensor.py
 ```
-Establishes a multi-layered sensor network providing redundant occupancy detection through motion, activity, proximity, and access monitoring, plus environmental condition tracking.
+**Critical Note**: All sensor processes remain running throughout configuration changes. The sensor network continuously broadcasts data while virtual agents dynamically modify which sensor types they process.
 
-**System Behavior**: Enhanced reliability through multiple occupancy detection methods combined with environmental monitoring for comprehensive automation decision-making.
-
-### Example 3: Multi-Zone Event Space Management
-
-This configuration demonstrates zone-based automation for spaces requiring different operational modes across distinct areas.
-
-#### Step 1: Initialize Context Rule Manager
+#### Step 4: Interactive Sensor Configuration Management
 ```bash
-python start_context_rule_manager.py --mqtt-broker 192.168.1.100
+# Interactive sensor configuration tool
+python test_sensor_config_dashboard.py
+```
+Launches an interactive tool that simulates application-level interactions with the sensor configuration system. This demonstrates the MQTT-based API that external applications can use to modify sensor assignments dynamically.
+
+**Available Sensor Configuration Operations**:
+- **List Configuration**: View current sensor assignments for any virtual agent
+- **Configure (Replace)**: Replace all current sensors with new configuration
+- **Add Sensors**: Add additional sensor types to existing configuration
+- **Remove Sensors**: Remove specific sensor types from current configuration
+
+#### Sensor Assignment Change Examples
+
+**Initial State Analysis**:
+- **main_aircon**: Receives only motion sensor data
+- **main_lighting**: Receives only infrared sensor data
+- **monitoring_dashboard**: Receives all sensor data types
+
+**Dynamic Configuration Example Workflow**:
+
+1. **List Current Configuration**:
+   ```
+   Agent: main_aircon
+   Current sensors: motion
+   ```
+
+2. **Add Temperature Sensors to Air Conditioning**:
+   ```
+   Operation: Add sensors
+   Agent: main_aircon
+   New sensors: temperature:temperature_1,temperature_2
+   Result: main_aircon now processes motion + temperature data
+   ```
+
+3. **Replace Lighting Sensors with Activity Detection**:
+   ```
+   Operation: Configure (replace)
+   Agent: main_lighting  
+   New sensors: activity:activity_s1b,activity_s2a
+   Result: main_lighting switches from infrared to activity detection
+   ```
+
+4. **Add Multiple Sensor Types to Air Conditioning**:
+   ```
+   Operation: Add sensors
+   Agent: main_aircon
+   New sensors: activity:activity_s1b door:door_sensor_01
+   Result: main_aircon now processes motion + temperature + activity + door data
+   ```
+
+#### Sensor Configuration Syntax
+
+**Single Sensor Type**:
+```
+infrared:infrared_1,infrared_2,infrared_3
 ```
 
-#### Step 2: Deploy Zone-Specific Control Agents
-```bash
-# Back zone configuration for focused activities
-python start_clubhouse_agent.py --agent-id back_area --mqtt-broker 192.168.1.100 --preset back
-
-# Front zone configuration for presentation activities
-python start_clubhouse_agent.py --agent-id front_area --mqtt-broker 192.168.1.100 --preset front
-
-# Full space configuration for event management
-python start_clubhouse_agent.py --agent-id whole_space --mqtt-broker 192.168.1.100 --preset all
+**Multiple Sensor Types**:
 ```
-Deploys multiple ClubHouse agents configured for different zone management, each with optimized device control parameters for specific use cases.
-
-#### Step 3: Deploy Multi-Zone Sensor Network
-```bash
-# Cross-zone sensor deployment
-python start_motion_sensor.py
-python start_activity_sensor.py  
-python start_infrared_sensor.py
-python start_temperature_sensor.py
+infrared:infrared_1,infrared_2
+motion:motion_01,motion_02
+activity:activity_s1b,activity_s2a
+temperature:temperature_1
 ```
 
-**System Behavior**: Enables mode switching between operational configurations (study, presentation, event) with zone-specific lighting and climate optimization.
+**Common Sensor Types and IDs**:
+- **infrared**: infrared_1, infrared_2, infrared_3, infrared_4
+- **motion**: motion_01, motion_02, motion_03
+- **activity**: activity_s1b, activity_s2a, activity_sensor_1
+- **temperature**: temperature_1, temperature_2, temperature_3
+- **light**: light_sensor_1, ambient_light_01
+- **door**: door_sensor_01, entrance_sensor, exit_sensor
+
+#### Runtime Behavior Analysis
+
+**Behavioral Impact of Configuration Changes**:
+- **Sensor Addition**: Virtual agents become more responsive as they receive additional sensor inputs
+- **Sensor Removal**: Virtual agents become more selective, responding only to remaining sensor types
+- **Sensor Replacement**: Virtual agents completely change their input patterns and response triggers
+
+**System Continuity**: 
+- Sensor agents continue broadcasting data regardless of virtual agent configurations
+- Virtual agents filter incoming sensor data based on their current configuration
+- Automation rules continue operating with modified sensor input patterns
+- No system restart or service interruption required
+
+**Testing Scenarios**:
+1. **Incremental Expansion**: Start with minimal sensors, gradually add more sensor types
+2. **Specialization**: Switch agents from general-purpose to specialized sensor configurations  
+3. **Load Balancing**: Redistribute sensor assignments across multiple virtual agents
+4. **Fault Recovery**: Remove failed sensors and reassign their functions to available sensors
+
+**System Behavior**: Virtual agents dynamically adapt their sensor processing based on runtime configuration changes, immediately modifying their response patterns without service interruption. The Context Rule Manager continues executing automation rules while virtual agents filter and process different combinations of sensor data, demonstrating flexible sensor-to-agent assignment capabilities.
 
 ## Available Sensors and Virtual Agents
 
