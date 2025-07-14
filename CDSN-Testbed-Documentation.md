@@ -2,7 +2,7 @@
 
 ## Overview
 
-The CDSN (Computer-aided Design and Systems Networking) Lab testbed is located in **Room 825, N1 Building, KAIST** and serves as a demonstration environment for the LAPRAS IoT middleware system. This smart room testbed showcases energy-efficient automation, multi-sensor integration, and intelligent device control capabilities.
+The CDSN (Collaborative and Distributed Systems & Networking) Lab testbed is located in **Room 825, N1 Building, KAIST** and serves as a demonstration environment for the LAPRAS IoT middleware system. This smart room testbed showcases energy-efficient automation, multi-sensor integration, and intelligent device control capabilities.
 
 ![Dashboard Overview](https://github.com/PantheraXpoint/Lapras/blob/main/figures/dashboard.png)
 
