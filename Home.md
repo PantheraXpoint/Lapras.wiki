@@ -16,12 +16,12 @@ It can be run as a Plug-n-Play middleware with simple modification to fit differ
 ![Lapras Overview](https://github.com/PantheraXpoint/Lapras/blob/main/figures/overview.png)
 
 ## Lapras Philosphy
-Write something about Design goals, energy effiency etc.
 
 1. **Modularity**: Sensors can be easily added, removed, or reused across different virtual agents
 2. **Scalability**: Each sensor runs as an independent process
 3. **Flexibility**: VirtualAgents can have different sensor combinations and control logic
 4. **Separation of Concerns**: Sensor data collection is separate from control logic
+5. **Efficiency**: Reduce resources in operation and target energy efficient control logic
 
 ## Extending Lapras
 
